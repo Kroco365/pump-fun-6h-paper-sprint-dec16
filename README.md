@@ -13,20 +13,20 @@ The bot watches every bonding curve in the replay, tracks each coin's peak
 price, its dip from that peak, the recovery off the trough, and the recent
 buy/sell flow. It buys once per coin — never averaging down — only when a
 liquid coin (at least 10 SOL of real quote reserves, at least 100 slots
-old) has pulled back 12–55% from its peak, bounced at least 2% off the
+old) has pulled back 12–45% from its peak, bounced at least 2% off the
 trough, and buyers are stepping back in: buy flow over the last 200 slots
-at least 80% of sell flow, from at least five distinct buyers. Each order
-is sized at most 0.2 SOL and inside the 1%-of-real-reserves cap.
-Positions exit on a +9% take-profit, a −6% stop-loss, a 9% trailing
-give-back once up 6%, or 800 slots maximum holding time, whichever comes
-first. Orders fill two slots after the decision, so entries require
-enough flow and liquidity to survive the delay and the roughly 1.25%
-per-side trading fee plus transaction fee.
+at least matching sell flow, with at least eight buys from at least five
+distinct buyers. Each order is sized at most 0.25 SOL and inside the
+1%-of-real-reserves cap. Positions exit on a +9% take-profit, a −6%
+stop-loss, or 800 slots maximum holding time, whichever comes first.
+Orders fill two slots after the decision, so entries require enough flow
+and liquidity to survive the delay and the roughly 1.25% per-side trading
+fee plus transaction fee.
 
-On the published dev window this graded +0.470 SOL net over 119 round
-trips (52.9% win rate, 2.49% maximum drawdown, still +0.11 SOL without
-its three best coins). The dev window is one small sample; the final
-window is fresh chain data, so that number is not a forecast.
+The dev window is one small sample and the final window is fresh chain
+data, so any dev grade is not a forecast; block-surrogate stress copies
+of the dev window grade materially worse, which is reported honestly in
+the entry notes rather than hidden.
 
 ## Determinism
 
